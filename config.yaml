@@ -1,0 +1,36 @@
+cli_path: # path to copilot CLI binary, auto-detected if empty
+log_level: info
+
+# Directories to load agents from (each .md/.yaml file defines an agent)
+agents_dir:
+  - ./agents
+
+# Directories to load skills from
+skills_dir:
+  - ./skills
+
+# Directories to load instructions from (concatenates all .md files)
+instructions_dir:
+  - ./instructions
+
+# Directories to load prompts from (.md files selectable via /prompt)
+prompts_dir:
+  - ./prompts
+
+# Default session settings
+model: claude-sonnet-4
+reasoning_effort: high # low, medium, high — controls how much thinking/reasoning AI outputs
+
+models:
+  - claude-sonnet-4
+  - gpt-4.1
+  - o4-mini
+  - claude-3.5-sonnet
+  - gemini-2.0-flash
+
+system_message:
+
+data_dir: ./data
+
+# Defaults to {data_dir}/copilot-state if not set
+copilot_state_dir:

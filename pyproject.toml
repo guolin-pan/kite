@@ -1,0 +1,12 @@
+[project]
+name = "copilot-based-chat"
+version = "0.1.0"
+description = "Chat service based on GitHub Copilot Python SDK"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+    "github-copilot-sdk>=0.1.0",
+]

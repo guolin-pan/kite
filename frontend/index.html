@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kite</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="vendor/highlight.js/styles/github.min.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Sidebar: Session List -->
+        <aside id="sidebar">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <img src="favicon.svg" alt="Kite" class="brand-icon">
+                    <span class="brand-name">Kite</span>
+                </div>
+            </div>
+            <div class="session-area">
+                <div class="new-chat-row">
+                    <button id="btn-new-session" title="New Chat">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round">
+                            <line x1="8" y1="3" x2="8" y2="13" />
+                            <line x1="3" y1="8" x2="13" y2="8" />
+                        </svg>
+                        <span class="new-chat-label">New Chat</span>
+                    </button>
+                    <button id="btn-agent-dropdown" class="agent-dropdown-btn hidden"
+                        title="Select agent">&#9662;</button>
+                    <div id="agent-menu" class="agent-menu hidden"></div>
+                </div>
+                <div id="session-list" class="session-list"></div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main id="chat-area">
+            <div id="chat-header">
+                <span id="session-title">New Chat</span>
+            </div>
+            <div id="messages" class="messages"></div>
+            <div class="input-area">
+                <div id="slash-menu" class="slash-menu hidden"></div>
+                <div class="input-wrap">
+                    <div id="input-highlight" class="input-highlight" aria-hidden="true">
+                    </div>
+                    <textarea id="user-input" placeholder="Type your message... (Enter to send)" rows="2"></textarea>
+                </div>
+                <div class="input-toolbar">
+                    <div class="input-toolbar-left">
+                        <select id="model-selector" class="model-selector" title="Select model"></select>
+                    </div>
+                    <div class="input-toolbar-right">
+                        <div class="send-group">
+                            <button id="btn-send" title="Send">Send</button>
+                            <button id="btn-send-mode" class="send-mode-btn" title="Send mode">&#9662;</button>
+                            <div id="send-mode-menu" class="send-mode-menu hidden">
+                                <div class="send-mode-item active" data-mode="enter">Enter to send</div>
+                                <div class="send-mode-item" data-mode="ctrl-enter">Ctrl+Enter to send</div>
+                            </div>
+                        </div>
+                        <button id="btn-stop" class="hidden" title="Stop">Stop</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="vendor/marked/marked.min.js"></script>
+    <script src="vendor/highlight.js/highlight.min.js"></script>
+    <script src="vendor/mermaid/mermaid.min.js"></script>
+    <script>mermaid.initialize({ startOnLoad: false, theme: 'default', securityLevel: 'strict' });</script>
+    <script src="js/session.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
